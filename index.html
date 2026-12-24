@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#07182a">
+<title>НОВЫЙ 2027 🎄</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">🎄</span><div><b>НОВЫЙ 2027</b><small>Твоя новогодняя история</small></div></div>
+  <div class="profile"><div><small>ТВОИ КУБКИ</small><b>🏆 <span id="cups">1123</span></b></div><div><small>ТВОЁ МЕСТО</small><b>№<span id="rank">1</span></b></div></div>
+</header>
+<main class="app-main">
+  <section class="page active" id="home">
+    <div class="home-heading"><div><span class="eyebrow">❄ ЗИМНЕЕ ПРИКЛЮЧЕНИЕ ❄</span><h1>Твоя ёлка</h1><p>Украшай её подарками друзей!</p></div><div class="toy-counter">🎁 <b id="toys">0</b></div></div>
+    <div class="tree-scene glass"><div class="aurora"></div><div class="tree-star">★</div><div class="big-tree" id="treeArt"><div class="tree-layer layer-one"></div><div class="tree-layer layer-two"></div><div class="tree-layer layer-three"></div><div class="tree-trunk"></div><div class="ornaments" id="ornaments"></div></div><div class="tree-ground"></div><div class="tree-caption"><b id="playerName">CHUPA</b><span>Ёлка игрока</span></div></div>
+    <div class="home-cards"><div class="glass mini-card"><span>🏆</span><small>Кубки</small><b id="homeCups">1123</b></div><div class="glass mini-card"><span>🎁</span><small>Игрушки</small><b id="homeToys">0</b></div><div class="glass mini-card"><span>⭐</span><small>Украшения</small><b id="homeDecor">0</b></div></div>
+    <div class="glass home-note"><div><b>🎅 Санта уже готовит сюрпризы</b><small>Выполняй задания и забирай награды вручную.</small></div><button class="small-action" data-go="tasks">Задания →</button></div>
+    <div class="musicbar glass"><div><b>🎵 Новогодняя мелодия</b><small id="musicState">Оригинальная мелодия · работает офлайн</small></div><button class="icon-btn" id="musicToggle" aria-label="Включить музыку">▶</button></div>
+  </section>
+
+  <section class="page" id="crash">
+    <div class="section-head"><div><span class="eyebrow">ЗИМНЯЯ МИНИ-ИГРА</span><h2>🎅 Santa Crash</h2></div><span class="pill">Без ставок</span></div>
+    <div class="balance-strip glass"><span>Твой баланс</span><b>🏆 <span id="crashBalance">1123</span></b></div>
+    <div class="glass flight-card"><div class="sky" id="sky"><div class="moon">🌙</div><div class="starfield">✦　·　✧　　✦　·　✧</div><div id="sleigh" class="sleigh">🦌🛷🎅</div><div class="horizon">❄️　　🏠　　🌲　　🏠　　❄️</div></div>
+      <div class="multiplier" id="multiplier">1.00x</div><p class="status" id="flightStatus">Нажми «Начать полёт» и попробуй забрать результат вовремя!</p>
+      <div class="flight-actions"><button class="primary" id="flightStart">🚀 Начать полёт</button><button class="secondary" id="flightCollect" disabled>✨ Завершить полёт</button></div>
+      <p class="hint">Это бесплатная аркадная игра: кубки не ставятся и не теряются. Награда зависит от результата полёта.</p>
+    </div>
+    <div class="glass result-card"><b>🏆 Последний результат</b><span id="lastResult">Пока нет завершённых полётов</span></div>
+  </section>
+
+  <section class="page" id="tasks">
+    <div class="section-head"><div><span class="eyebrow">ПРАЗДНИЧНЫЕ ИСПЫТАНИЯ</span><h2>Задания Санты</h2></div><span class="pill" id="taskProgress">0/8</span></div>
+    <p class="muted intro">Выполняй цели, а затем нажимай «Забрать награду» — автоматически ничего не начисляется.</p>
+    <div id="taskList" class="task-list"></div>
+  </section>
+
+  <section class="page" id="players">
+    <div class="section-head"><div><span class="eyebrow">ДЕЛИСЬ ПРАЗДНИКОМ</span><h2>Подарки игрокам</h2></div><span class="pill">КД 6 часов</span></div>
+    <div class="glass info-panel"><b>🎁 Дарение игрушек</b><p>Выбери игрока и отправь ему игрушку. Для каждого игрока действует отдельный таймер на 6 часов. Себе отправить подарок нельзя.</p><div class="gift-stock">Твои игрушки: <b>🎁 <span id="giftStock">0</span></b></div></div>
+    <div id="playerList" class="players"></div>
+    <p class="hint">Сейчас показаны демо-игроки. Для настоящего обмена между аккаунтами понадобится подключить общий сервер и Telegram Bot API.</p>
+  </section>
+
+  <section class="page" id="advent">
+    <div class="section-head"><div><span class="eyebrow">14 ДНЕЙ ПРАЗДНИКА</span><h2>Адвент-календарь</h2></div><span class="pill" id="adventProgress">0/14</span></div>
+    <div class="glass advent-intro"><b>🎄 Каждый день — сюрприз</b><p>Открывай доступное окошко и забирай подарок. Награды выдаются один раз.</p></div>
+    <div class="calendar" id="calendar"></div>
+  </section>
+
+  <section class="page" id="rating">
+    <div class="section-head"><div><span class="eyebrow">ЛИДЕРЫ ЗИМЫ</span><h2>🏆 Рейтинг</h2></div><span class="pill">Демо-таблица</span></div>
+    <div id="leaderboard" class="leaderboard glass"></div>
+  </section>
+</main>
+<nav class="bottom-nav" aria-label="Главное меню">
+  <button class="tab active" data-page="home"><span>🏠</span><small>Главная</small></button>
+  <button class="tab" data-page="crash"><span>🎅</span><small>Crash</small></button>
+  <button class="tab" data-page="tasks"><span>📋</span><small>Задания</small></button>
+  <button class="tab" data-page="players"><span>🎁</span><small>Игроки</small></button>
+  <button class="tab" data-page="advent"><span>🗓️</span><small>Адвент</small></button>
+  <button class="tab" data-page="rating"><span>🏆</span><small>Рейтинг</small></button>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body></html>
